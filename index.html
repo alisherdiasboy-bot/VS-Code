@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4747">
+  <title>Япония</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Crect%20width%3D%2230%22%20height%3D%2220%22%20fill%3D%22%23ffffff%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23bc002d%22/%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- ============ SPLASH ============ -->
+  <div id="splash" class="splash">
+    <div class="splash-bg">
+      <div class="splash-circle"></div>
+      <div class="splash-petals">
+        <span style="--d:0s;--x:10vw;--r:-15deg">🌸</span>
+        <span style="--d:0.3s;--x:30vw;--r:25deg">🌸</span>
+        <span style="--d:0.6s;--x:55vw;--r:-10deg">🌸</span>
+        <span style="--d:0.2s;--x:75vw;--r:20deg">🌸</span>
+        <span style="--d:0.9s;--x:90vw;--r:-25deg">🌸</span>
+      </div>
+    </div>
+    <div class="splash-content">
+      <img src="./samurai.gif" alt="" class="splash-samurai" id="splash-samurai">
+      <div class="splash-title">Япония</div>
+      <div class="splash-subtitle">日本旅行</div>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <h1>Япония 🗾</h1>
+    <button id="header-add" class="header-add" type="button">+ Расход</button>
+  </header>
+
+  <main class="app-main">
+    <!-- ============ ДАШБОРД ============ -->
+    <section id="view-dashboard" class="view view-active">
+      <div class="hero" id="hero">
+        <div class="hero-label" id="hero-label">Остаток на сегодня</div>
+        <div class="hero-amount" id="hero-amount">—</div>
+        <div class="hero-amount-alt" id="hero-amount-alt">—</div>
+        <div class="hero-subtitle" id="hero-subtitle">—</div>
+      </div>
+
+      <div class="card">
+        <div class="card-row">
+          <span class="card-label">Общий бюджет</span>
+          <span class="card-value" id="total-budget">—</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Дневной на еду 🍜</span>
+          <span class="card-value" id="total-daily">—</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Остаток на поездку</span>
+          <span class="card-value" id="total-remaining">—</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Потрачено всего</span>
+          <span class="card-value" id="total-spent">—</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">По категориям</h2>
+        <div id="category-bars"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Последние расходы</h2>
+        <div id="recent-list" class="recent-list">
+          <div class="empty-state">Пока ничего не добавлено</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ РАСХОДЫ ============ -->
+    <section id="view-expenses" class="view">
+      <details class="card sheet-card">
+        <summary>
+          <span class="sheet-card-title">📊 Общая таблица расходов</span>
+          <span class="sheet-card-arrow">▾</span>
+        </summary>
+        <p class="muted" style="margin: 8px 0 12px">Внешняя Google-таблица. Любые правки в ней автоматически отображаются здесь.</p>
+        <div class="sheet-toolbar">
+          <a href="https://docs.google.com/spreadsheets/d/1ZBKWYnYi6IjOOlv4tDkt1TxCWQWeAjhTXUp1YrmM-MU/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">↗ Открыть в Google Sheets</a>
+        </div>
+        <div class="sheet-viewer">
+          <iframe
+            src="https://docs.google.com/spreadsheets/d/1ZBKWYnYi6IjOOlv4tDkt1TxCWQWeAjhTXUp1YrmM-MU/preview"
+            loading="lazy"></iframe>
+        </div>
+      </details>
+
+      <h2 class="section-title">Ежедневные расходы</h2>
+      <div id="expense-list" class="expense-list">
+        <div class="empty-state">Пока ничего не добавлено</div>
+      </div>
+    </section>
+
+    <!-- ============ ПО ДНЯМ ============ -->
+    <section id="view-days" class="view">
+      <div id="days-list"></div>
+    </section>
+
+    <!-- ============ МАРШРУТ ============ -->
+    <section id="view-route" class="view">
+      <div class="route-tabs">
+        <button class="route-tab route-tab-active" data-route="miro">🗺 Miro (онлайн)</button>
+        <button class="route-tab" data-route="pdf">📄 PDF (оффлайн)</button>
+      </div>
+
+      <div id="route-miro" class="route-pane route-pane-active">
+        <div class="route-toolbar">
+          <a href="https://miro.com/app/board/uXjVGinLXBI=/" target="_blank" rel="noopener" class="btn btn-ghost">↗ Открыть в Miro</a>
+        </div>
+        <div class="route-viewer">
+          <iframe
+            src="https://miro.com/app/live-embed/uXjVGinLXBI=/?embedMode=view_only_without_ui&moveToViewport=375%2C-1370%2C1647%2C753&embedId=500923787343"
+            allow="fullscreen; clipboard-read; clipboard-write"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+        <p class="muted route-note">Требуется интернет. Доска должна быть открыта по ссылке (Share → Anyone with the link can view).</p>
+      </div>
+
+      <div id="route-pdf" class="route-pane">
+        <div class="route-toolbar">
+          <a href="./route.pdf" target="_blank" rel="noopener" class="btn btn-ghost">↗ Открыть в полном экране</a>
+        </div>
+        <div class="route-viewer">
+          <embed id="route-embed" src="./route.pdf" type="application/pdf">
+        </div>
+        <div id="route-fallback" class="card" style="display:none">
+          <h2 class="card-title">PDF не найден</h2>
+          <p class="muted">Экспортируй доску из Miro как PDF и положи файл <strong>route.pdf</strong> рядом с index.html.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ГИД (Памятка + Документы) ============ -->
+    <section id="view-guide" class="view">
+      <div class="route-tabs">
+        <button class="guide-tab guide-tab-active" data-guide="memo">📖 Памятка</button>
+        <button class="guide-tab" data-guide="docs">📎 Документы</button>
+      </div>
+
+      <div id="guide-memo" class="guide-pane guide-pane-active">
+        <div class="guide-toolbar">
+          <button type="button" id="btn-memo-add" class="btn btn-primary btn-sm">+ Новый раздел</button>
+        </div>
+        <div id="memo-list"></div>
+      </div>
+
+      <div id="guide-docs" class="guide-pane">
+        <div class="guide-toolbar">
+          <button type="button" id="btn-doc-add" class="btn btn-primary btn-sm">+ Добавить документ</button>
+        </div>
+        <p class="muted" style="margin-bottom:10px">Ссылки на PDF в Google Drive. Сделай файл доступным по ссылке (Anyone with the link → Viewer) и вставь сюда.</p>
+        <div id="docs-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ НАСТРОЙКИ ============ -->
+    <section id="view-settings" class="view">
+      <form id="settings-form" class="card">
+        <h2 class="card-title">Поездка</h2>
+        <label class="field">
+          <span>Дата старта поездки</span>
+          <input type="date" id="set-start" required>
+        </label>
+        <label class="field">
+          <span>Длительность (дней)</span>
+          <input type="number" id="set-days" min="1" max="365" required>
+        </label>
+        <label class="field">
+          <span>Курс JPY → KZT (за 1 ¥)</span>
+          <input type="number" id="set-rate" min="0" step="0.01" required>
+        </label>
+        <label class="field">
+          <span>Общий бюджет на поездку, ₸</span>
+          <input type="number" id="set-total" min="0" step="1000" required>
+        </label>
+
+        <h2 class="card-title">Бюджеты по категориям (на всю поездку, ₸)</h2>
+        <div class="sum-display">Сумма категорий: <strong id="set-sum">—</strong></div>
+        <div class="sum-display" id="set-diff"></div>
+        <label class="field">
+          <span>🍜 Еда</span>
+          <input type="number" id="set-food" min="0" step="100" required>
+        </label>
+        <label class="field">
+          <span>🛍 Шоппинг</span>
+          <input type="number" id="set-shopping" min="0" step="100" required>
+        </label>
+        <label class="field">
+          <span>⛩ Достопримечательности</span>
+          <input type="number" id="set-attractions" min="0" step="100" required>
+        </label>
+        <label class="field">
+          <span>🚆 Транспорт</span>
+          <input type="number" id="set-transport" min="0" step="100" required>
+        </label>
+
+        <button type="submit" class="btn btn-primary">Сохранить настройки</button>
+      </form>
+
+      <div class="card">
+        <h2 class="card-title">Резервная копия</h2>
+        <p class="muted">Сохрани файл с расходами и настройками — пригодится для переноса на другое устройство.</p>
+        <div class="backup-actions">
+          <button type="button" id="btn-export" class="btn btn-ghost">⬇ Экспорт в файл</button>
+          <button type="button" id="btn-import" class="btn btn-ghost">⬆ Импорт из файла</button>
+        </div>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+
+      <div class="card danger">
+        <h2 class="card-title">Опасная зона</h2>
+        <p class="muted">Удалит все расходы и сбросит настройки на дефолтные.</p>
+        <button type="button" id="btn-reset" class="btn btn-danger">Сбросить все данные</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FAB ============ -->
+  <button id="fab" class="fab" aria-label="Добавить расход">+</button>
+
+  <!-- ============ ТАБ-БАР ============ -->
+  <nav class="tabbar">
+    <button class="tab tab-active" data-view="dashboard">
+      <span class="tab-icon">📊</span><span class="tab-label">Дашборд</span>
+    </button>
+    <button class="tab" data-view="days">
+      <span class="tab-icon">📅</span><span class="tab-label">По дням</span>
+    </button>
+    <button class="tab" data-view="route">
+      <span class="tab-icon">🗺</span><span class="tab-label">Маршрут</span>
+    </button>
+    <button class="tab" data-view="expenses">
+      <span class="tab-icon">📋</span><span class="tab-label">Расходы</span>
+    </button>
+    <button class="tab" data-view="guide">
+      <span class="tab-icon">📖</span><span class="tab-label">Гид</span>
+    </button>
+    <button class="tab" data-view="settings">
+      <span class="tab-icon">⚙️</span><span class="tab-label">Настройки</span>
+    </button>
+  </nav>
+
+  <!-- ============ МОДАЛКА ДОБАВЛЕНИЯ ============ -->
+  <div id="modal" class="modal">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Новый расход</h2>
+        <button class="icon-btn" data-close aria-label="Закрыть">×</button>
+      </div>
+      <form id="add-form" class="modal-body">
+        <label class="field">
+          <span>Название</span>
+          <input type="text" id="add-name" required maxlength="100" placeholder="Напр. Рамэн в Сибуя">
+        </label>
+
+        <label class="field">
+          <span>Сумма</span>
+          <input type="number" id="add-amount" required min="0" step="0.01" inputmode="decimal" placeholder="0">
+        </label>
+
+        <div class="field">
+          <span>Валюта</span>
+          <div class="toggle">
+            <label class="toggle-option">
+              <input type="radio" name="currency" value="KZT" checked>
+              <span>₸ KZT</span>
+            </label>
+            <label class="toggle-option">
+              <input type="radio" name="currency" value="JPY">
+              <span>¥ JPY</span>
+            </label>
+          </div>
+          <div class="hint" id="convert-hint"></div>
+        </div>
+
+        <div class="field">
+          <span>Категория</span>
+          <div class="cat-grid" id="cat-grid"></div>
+        </div>
+
+        <label class="field">
+          <span>Дата</span>
+          <input type="date" id="add-date" required>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+          <button type="submit" class="btn btn-primary" id="add-submit">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ МОДАЛКА ПОДТВЕРЖДЕНИЯ ============ -->
+  <div id="confirm-modal" class="modal">
+    <div class="modal-backdrop" data-confirm-close></div>
+    <div class="confirm-sheet">
+      <div class="confirm-icon" id="confirm-icon">⚠️</div>
+      <h2 class="confirm-title" id="confirm-title">Подтверждение</h2>
+      <p class="confirm-text" id="confirm-text">—</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirm-cancel">Отмена</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ МОДАЛКА: РАЗДЕЛ ПАМЯТКИ ============ -->
+  <div id="memo-modal" class="modal">
+    <div class="modal-backdrop" data-memo-close></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="memo-modal-title">Новый раздел</h2>
+        <button class="icon-btn" data-memo-close aria-label="Закрыть">×</button>
+      </div>
+      <form id="memo-form" class="modal-body">
+        <label class="field">
+          <span>Иконка (эмодзи)</span>
+          <input type="text" id="memo-icon" maxlength="4" placeholder="🗾">
+        </label>
+        <label class="field">
+          <span>Заголовок</span>
+          <input type="text" id="memo-title" required maxlength="120" placeholder="Напр. Базовые слова">
+        </label>
+        <label class="field">
+          <span>Содержимое</span>
+          <textarea id="memo-content" rows="10" required placeholder="Можно использовать обычный текст. Каждая строка — отдельный пункт."></textarea>
+          <span class="hint">Подсказка: пустая строка разделяет абзацы.</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-memo-close>Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ МОДАЛКА: ДОКУМЕНТ ============ -->
+  <div id="doc-modal" class="modal">
+    <div class="modal-backdrop" data-doc-close></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="doc-modal-title">Новый документ</h2>
+        <button class="icon-btn" data-doc-close aria-label="Закрыть">×</button>
+      </div>
+      <form id="doc-form" class="modal-body">
+        <label class="field">
+          <span>Иконка (эмодзи)</span>
+          <input type="text" id="doc-icon" maxlength="4" placeholder="🏨">
+        </label>
+        <label class="field">
+          <span>Название</span>
+          <input type="text" id="doc-name" required maxlength="120" placeholder="Напр. Бронь отеля APA Tokyo">
+        </label>
+        <label class="field">
+          <span>Ссылка Google Drive</span>
+          <input type="url" id="doc-url" required placeholder="https://drive.google.com/file/d/..../view">
+          <span class="hint">Файл должен быть открыт по ссылке (Anyone with the link → Viewer)</span>
+        </label>
+        <label class="field">
+          <span>Заметка (необязательно)</span>
+          <input type="text" id="doc-note" maxlength="200" placeholder="Напр. Заезд 09.06, выезд 12.06">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-doc-close>Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
